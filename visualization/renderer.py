@@ -47,9 +47,9 @@ class EnvironmentRenderer:
         self.font_small = pygame.font.SysFont("arial", max(11, cell_size // 3), bold=True)
         self.font_title = pygame.font.SysFont("arial", 18, bold=True)
         self.font_legend = pygame.font.SysFont("arial", 15)
-
+        self.beds = [(15, 2), (16, 2), (2, 2)]
         self.build_sprites()
-
+        self.bed_patient = self.make_bed(with_patient=True)
     # Create the images used in the map
     def new_surface(self):
         size = self.cell_size * SS
@@ -69,6 +69,7 @@ class EnvironmentRenderer:
         self.wall = self.make_wall()
         self.exit = self.make_exit()
         self.obstacle = self.make_obstacle()
+        self.bed = self.make_bed()
         self.person = self.make_person()
         self.robot = [self.make_robot(True), self.make_robot(False)]
         self.fire = [self.make_fire(i) for i in range(4)]
@@ -130,6 +131,69 @@ class EnvironmentRenderer:
         pygame.draw.line(surface, COLORS["wood_light"], (int(32 * scale), int(9 * scale)), (int(8 * scale), int(31 * scale)), int(2.5 * scale))
         pygame.draw.rect(surface, COLORS["wood_dark"], self.rect(scale, 5, 6, 30, 28), int(2 * scale), border_radius=int(3 * scale))
         return self.finish_sprite(surface)
+
+    def make_bed(self, with_patient=False):
+        surface, scale = self.new_surface()
+        d = pygame.draw
+        S = lambda v: int(v * scale)
+
+        d.ellipse(surface, (0, 0, 0, 90), self.rect(scale, 3, 34, 34, 5))
+        for wx in (7, 33):
+            d.circle(surface, (35, 38, 46), (S(wx), S(36)), S(2.2))
+            d.circle(surface, (120, 126, 138), (S(wx), S(36)), S(1))
+        d.rect(surface, (150, 158, 172), self.rect(scale, 4, 3, 32, 33), border_radius=S(4))
+        d.rect(surface, (95, 104, 120), self.rect(scale, 4, 3, 32, 33), S(1.2), border_radius=S(4))
+        d.rect(surface, (88, 98, 115), self.rect(scale, 4, 3, 32, 5), border_radius=S(3))
+        d.rect(surface, (238, 242, 247), self.rect(scale, 6.5, 8, 27, 26.5), border_radius=S(3))
+        d.rect(surface, (205, 214, 226), self.rect(scale, 10, 9.5, 20, 9), border_radius=S(4))
+        d.rect(surface, (255, 255, 255), self.rect(scale, 10, 9, 20, 8.5), border_radius=S(4))
+        d.line(surface, (222, 229, 238), (S(14), S(13.2)), (S(26), S(13.2)), S(1))
+
+        if with_patient:
+            # gown + head on the pillow
+            d.rect(surface, (120, 175, 225), self.rect(scale, 11.5, 15.5, 17, 6), border_radius=S(3))
+            d.rect(surface, (80, 130, 190), self.rect(scale, 11.5, 15.5, 17, 6), S(1), border_radius=S(3))
+            d.circle(surface, (255, 210, 165), (S(20), S(12.8)), S(4.6))
+            d.arc(surface, (70, 50, 40), pygame.Rect(S(15.4), S(8.2), S(9.2), S(9.2)), 0.5, 2.65, S(2.2))
+            d.line(surface, (90, 60, 50), (S(17.3), S(13.2)), (S(19), S(13.2)), S(0.8))
+            d.line(surface, (90, 60, 50), (S(21), S(13.2)), (S(22.7), S(13.2)), S(0.8))
+            d.arc(surface, (200, 120, 110), pygame.Rect(S(18.2), S(13.8), S(3.6), S(2.4)), 3.5, 5.9, S(0.7))
+
+        # blanket
+        d.rect(surface, (70, 165, 175), self.rect(scale, 6.5, 19.5, 27, 15), border_radius=S(3))
+        d.rect(surface, (225, 242, 245), self.rect(scale, 6.5, 19.5, 27, 4), border_radius=S(2))
+        d.line(surface, (160, 205, 212), (S(7), S(23.5)), (S(33), S(23.5)), S(1))
+        d.rect(surface, (45, 125, 138), self.rect(scale, 6.5, 19.5, 27, 15), S(1.2), border_radius=S(3))
+        d.line(surface, (45, 125, 138), (S(20), S(25)), (S(20), S(33)), S(0.8))
+
+        if with_patient:
+            # body shape under the blanket
+            d.line(surface, (45, 125, 138), (S(11), S(25)), (S(11), S(32)), S(0.8))
+            d.line(surface, (45, 125, 138), (S(29), S(25)), (S(29), S(32)), S(0.8))
+            d.ellipse(surface, (95, 190, 200), self.rect(scale, 12, 31, 6, 2.6))
+            d.ellipse(surface, (95, 190, 200), self.rect(scale, 22, 31, 6, 2.6))
+        else:
+            # medical cross
+            d.rect(surface, (255, 255, 255), self.rect(scale, 18.2, 26, 3.6, 7.6), border_radius=S(0.8))
+            d.rect(surface, (255, 255, 255), self.rect(scale, 16.2, 28, 7.6, 3.6), border_radius=S(0.8))
+            d.rect(surface, (230, 70, 75), self.rect(scale, 18.8, 26.6, 2.4, 6.4))
+            d.rect(surface, (230, 70, 75), self.rect(scale, 16.8, 28.6, 6.4, 2.4))
+
+        for rx in (3.2, 35):
+            d.rect(surface, (185, 192, 205), self.rect(scale, rx, 12, 1.8, 16), border_radius=S(0.9))
+        return self.finish_sprite(surface)
+    def draw_beds(self):
+        occupied = set(self.environment.get_people())
+        for x, y in self.beds:
+            sprite = self.bed_patient if (x, y) in occupied else self.bed
+            self.screen.blit(sprite, self.cell_position(x, y))
+
+    def draw_people(self):
+        bed_cells = set(self.beds)
+        for x, y in self.environment.get_people():
+            if (x, y) in bed_cells:
+                continue  # already drawn lying on the bed
+            self.screen.blit(self.person, self.cell_position(x, y))
 
     def make_person(self):
         surface, scale = self.new_surface()
@@ -210,7 +274,26 @@ class EnvironmentRenderer:
     # Get the pixel position of a cell
     def cell_position(self, x, y):
         return x * self.cell_size + self.offset_x, y * self.cell_size + self.offset_y
-
+    def draw_hospital_signs(self):
+        signs = [(1,0,5, "EMERGENCY"),
+                 (7,0,6, "ICU"),
+                 (14,0,5, "PATIENT WARD"),
+                 (1,11,9, "RECEPTION"),
+                 (11,11,8, "MEDICAL LAB")
+        ]
+        height = 24
+        for start_x, row, room_width, label in signs :
+            x= self.offset_x + start_x * self.cell_size +3
+            y= self.offset_y + row * self.cell_size + (self.cell_size - height) // 2
+            width = room_width * self.cell_size - 6
+            sign = pygame.Surface((width, height), pygame.SRCALPHA)
+            pygame.draw.rect( sign, (20, 35, 48, 240), (0,0, width, height), border_radius = 5)
+            pygame.draw.rect( sign, (80, 190, 175), (0,0, width, height), 1, border_radius = 5)
+            pygame.draw.rect(sign, (230, 70, 75), (8, 6, 12, 12))
+            pygame.draw.rect(sign, (20, 35, 48), (11, 3, 6, 18))
+            text = self.font_legend.render(label, True, COLORS["text"])
+            sign.blit(text, (27, (height - text.get_height()) // 2))
+            self.screen.blit(sign, (x,y))
     def draw_grid(self):
         for y in range(self.environment.height):
             for x in range(self.environment.width):
@@ -227,11 +310,6 @@ class EnvironmentRenderer:
     def draw_obstacles(self):
         for x, y in self.environment.get_obstacles():
             self.screen.blit(self.obstacle, self.cell_position(x, y))
-
-    def draw_people(self):
-        for x, y in self.environment.get_people():
-            self.screen.blit(self.person, self.cell_position(x, y))
-
     def draw_robot_bases(self):
         beacon = (pygame.time.get_ticks() // 400) % 2
 
@@ -254,7 +332,7 @@ class EnvironmentRenderer:
 
         for x, y in self.environment.get_fire_zones():
             self.screen.blit(self.fire[(time + x * 3 + y) % len(self.fire)], self.cell_position(x, y))
-    
+
     def draw_dashboard(self):
         width = 210
         height = 145
@@ -326,11 +404,14 @@ class EnvironmentRenderer:
         self.screen.blit(panel, pos)
     def render(self, show_legend=True):
         self.draw_grid()
+        self.draw_hospital_signs()
+        self.draw_beds()
         self.draw_obstacles()
         self.draw_smoke()
         self.draw_fire()
         self.draw_people()
         self.draw_robot_bases()
+
 
         if show_legend:
             x = self.offset_x + self.environment.width * self.cell_size + 16
