@@ -1,7 +1,3 @@
-pygame
-matplotlib
-python-constraint
-pytest
 streamlit
 pandas
 plotly
