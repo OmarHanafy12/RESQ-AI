@@ -1,4 +1,4 @@
-﻿import pygame
+import pygame
 from scenarios.demo_environment import build_demo_environment
 from multi_agent.robot import Robot
 from multi_agent.coordinator import Coordinator
