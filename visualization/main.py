@@ -100,7 +100,7 @@ def main():
 
         screen.fill(BG_COLOR)
         renderer.render()
-        print("Render completed", flush=True)
+        # print("Render completed", flush=True)
         pygame.display.flip()
         clock.tick(30)
 
