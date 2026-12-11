@@ -1,4 +1,4 @@
-import pygame
+﻿import pygame
 from scenarios.demo_environment import build_demo_environment
 from multi_agent.robot import Robot
 from multi_agent.coordinator import Coordinator
@@ -100,7 +100,7 @@ def main():
 
         screen.fill(BG_COLOR)
         renderer.render()
-        print("Render completed", flush=True)
+        # print("Render completed", flush=True)
         pygame.display.flip()
         clock.tick(30)
 
