@@ -1,4 +1,4 @@
-"""
+﻿"""
 RESQ-AI | Pathfinding module (UCS + A*)
 
 Two entry points:
@@ -87,7 +87,7 @@ def find_path_env(env, start, goal, algorithm="astar"):
     Returns (path, cost, nodes_explored). path is None if there is no route.
     """
     algorithm = _check_algorithm(algorithm)
-    if not env.is_walkable(*start) or not env.is_walkable(*goal):
+    if not env.is_walkable(*goal):
         return None, math.inf, 0
 
     return _search(
