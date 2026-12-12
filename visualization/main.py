@@ -2,7 +2,7 @@ import pygame
 from scenarios.demo_environment import build_demo_environment
 from multi_agent.robot import Robot
 from multi_agent.coordinator import Coordinator
-from visualization.renderer import EnvironmentRenderer
+from visualization.harder_case import EnvironmentRenderer
 
 LEGEND_WIDTH = 240
 MARGIN = 20

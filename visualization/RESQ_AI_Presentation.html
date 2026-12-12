@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RESQ-AI | Project Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#0f3b32;--pine2:#1b5a4b;--mist:#dde7e0;--track:#c0d1c7;--ink:#0b1f1a;--yel:#ffcf1f;--red:#e5412d;--mint:#6ee7b7;--chalk:#f4f8f5;--f:'Bricolage Grotesque','Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{font-size:calc(min(100vw,177.7778vh)/100)}
+body{width:100%;height:100vh;background:#06110e;overflow:hidden;font-family:var(--f)}
+.deck{width:100vw;height:100vh;display:grid;place-items:center}
+.slide{--bg:var(--mist);--fg:var(--ink);--mu:#3b524a;--bu:var(--pine);position:absolute;width:100rem;height:56.25rem;padding:3.4rem 5rem 4.4rem;display:none;flex-direction:column;background:var(--bg);color:var(--fg);overflow:hidden}
+.slide.dark{--bg:var(--pine);--fg:var(--chalk);--mu:#b9cfc5;--bu:var(--yel)}
+.slide.active{display:flex}
+.slide:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.1rem;background:repeating-linear-gradient(-45deg,var(--yel) 0 1rem,var(--ink) 1rem 2rem)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:1.25rem;font-weight:500;color:var(--mu);margin-bottom:2.2rem}
+.top b{color:var(--fg);font-weight:800;font-size:1.5rem}
+.top b:before{content:"";display:inline-block;width:1rem;height:1rem;background:var(--yel);transform:rotate(45deg);margin-right:.9rem;vertical-align:.05rem}
+h1{font-size:8.2rem;line-height:.95;font-weight:800;letter-spacing:-.05em}
+h2{font-size:4.2rem;line-height:1.02;font-weight:800;letter-spacing:-.04em;margin-bottom:2.2rem}
+h3{font-size:1.9rem;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin-bottom:.7rem}
+p{font-size:1.5rem;line-height:1.45;color:var(--mu)}
+.sm{font-size:1.3rem;line-height:1.4}
+.bl{display:flex;gap:1.2rem;align-items:flex-start}
+.bl:before{content:"";flex:none;width:.9rem;height:.9rem;margin-top:.75rem;background:var(--bu)}
+.pt{font-size:1.6rem;line-height:1.35;font-weight:500;color:var(--fg);margin-top:1.3rem}
+
+/* cover + closing */
+.cover{justify-content:flex-start}
+.cover .main{margin-top:1.2rem;width:46rem;position:relative;z-index:1}
+.lead{font-size:1.7rem;line-height:1.4;margin:2.4rem 0 2rem}
+.tape-d{position:absolute;right:-8rem;bottom:8rem;width:56rem;height:4.4rem;transform:rotate(-24deg);background:repeating-linear-gradient(-45deg,var(--yel) 0 1.6rem,var(--ink) 1.6rem 3.2rem)}
+.ft{font-size:1.5rem;font-weight:500;color:var(--fg);margin-top:.9rem}
+
+/* problem */
+.two{display:grid;grid-template-columns:46rem 1fr;gap:5rem;align-items:start}
+.pn{background:var(--pine);color:var(--chalk);padding:2.4rem}
+.pn h3{font-size:1.5rem;color:var(--chalk);margin-bottom:1.4rem}
+.gr{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}
+.gr i{aspect-ratio:1;background:var(--pine2);border-radius:.3rem}
+.gr .w{background:#06201a}.gr .p{background:var(--yel)}.gr .r{background:var(--chalk)}.gr .x{background:var(--mint)}.gr .f{background:var(--red)}
+.gr .p:after,.gr .r:after{content:"";display:block;width:46%;height:46%;margin:27%;background:var(--ink)}
+.gr .p:after{border-radius:50%}
+.lg{display:flex;flex-wrap:wrap;gap:.8rem 1.8rem;margin:1.6rem 0 1.2rem;font-size:1.2rem}
+.lg span:before{content:"";display:inline-block;width:1.1rem;height:1.1rem;margin-right:.6rem;vertical-align:-.15rem;background:var(--c)}
+.pn p{font-size:1.3rem;color:#b9cfc5}
+
+/* AI idea */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.band{padding:.9rem 1.6rem;font-size:1.7rem;font-weight:800;margin-bottom:1.4rem}
+.band.a{background:var(--pine);color:var(--chalk)}.band.b{background:var(--yel);color:var(--ink)}
+.fm{font-size:2.6rem;font-weight:800;letter-spacing:-.02em;padding:1rem 1.6rem;margin:1.2rem 0;border:.25rem solid var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.4rem;border-top:.35rem solid var(--ink)}
+.strip div{padding:1.2rem 2rem 0 0}.strip div+div{padding-left:2rem;border-left:.15rem solid var(--ink)}
+.strip h3{font-size:1.6rem;margin-bottom:.4rem}.strip p{font-size:1.25rem;line-height:1.4}
+
+/* pipeline as a route */
+.rt{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:1.6rem;margin-top:6.6rem}
+.rt:before{content:"";position:absolute;left:2.1rem;width:calc(80% + 1.28rem);top:1.9rem;height:.4rem;background:var(--ink)}
+.nd{position:relative;width:4.2rem;height:4.2rem;border-radius:50%;background:var(--pine);color:var(--chalk);display:grid;place-items:center;font-weight:800;font-size:1.8rem;margin-bottom:1.4rem;border:.3rem solid var(--mist)}
+.nd.y{background:var(--yel);color:var(--ink)}
+.rt h3{font-size:1.7rem}.rt p{font-size:1.25rem;line-height:1.4}
+.lp{position:absolute;top:-3.2rem;left:calc(40% + 2.74rem);width:calc(40% + .64rem);height:3.2rem;border:.25rem solid var(--ink);border-bottom:0;border-radius:1.6rem 1.6rem 0 0}
+.lp:before{content:"";position:absolute;left:-.5rem;bottom:-.1rem;border:.6rem solid transparent;border-top:.9rem solid var(--ink);border-bottom:0}
+.lp span{position:absolute;left:50%;top:-2.5rem;transform:translateX(-50%);font-size:1.3rem;font-weight:700;white-space:nowrap}
+.nt{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem}
+
+/* demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;flex:1}
+.demo h1{font-size:7rem}
+.win{border:.25rem solid var(--chalk);background:#0a2b24;height:30rem;display:flex;flex-direction:column}
+.wb{padding:.9rem 1.2rem;border-bottom:.2rem solid var(--chalk);font-size:1.2rem;display:flex;gap:.6rem;align-items:center}
+.wb i{width:.9rem;height:.9rem;border-radius:50%;background:var(--chalk)}.wb span{margin-left:1rem;color:var(--mu)}
+.mid{flex:1;display:grid;place-items:center;text-align:center}
+.play{width:7.5rem;height:7.5rem;background:var(--yel);display:grid;place-items:center;margin:0 auto 1.6rem}
+.play:after{content:"";border:1.6rem solid transparent;border-left:2.6rem solid var(--ink);border-right:0;margin-left:.5rem}
+.cases{display:flex;gap:1.4rem;padding:1.4rem;border-top:.2rem solid var(--chalk);font-size:1.3rem}
+.cases span{flex:1}.cases b{display:block;color:var(--yel);font-size:1.4rem}
+
+/* results */
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.rs>div,.wl>div{border-top:.35rem solid var(--ink);padding-top:1.3rem}
+.br{display:grid;grid-template-columns:4rem 1fr 5.4rem;align-items:center;gap:1.2rem;margin:.9rem 0;font-size:1.5rem;font-weight:700}
+.br span:last-child{text-align:right}
+.t{display:block;height:2.6rem;background:var(--track)}.t i{display:block;height:100%;background:var(--c);border:.2rem solid var(--ink)}
+.big{font-size:4.2rem;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:1.5rem}
+.big small{font-size:1.5rem;font-weight:500;letter-spacing:0;color:var(--mu);margin-left:.8rem}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2.2rem}
+.wl h3{font-size:1.6rem;margin-bottom:.4rem}
+.note{font-size:1.15rem;color:var(--mu);margin-top:1.4rem}
+
+/* team */
+.tm{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem 3rem}
+.mb{border-top:.35rem solid var(--ink);padding-top:1.2rem}
+.ini{width:3.8rem;height:3.8rem;background:var(--pine);color:var(--chalk);font-weight:800;font-size:1.5rem;display:grid;place-items:center;margin-bottom:1rem}
+.mb.l .ini{background:var(--yel);color:var(--ink)}
+.mb h3{font-size:1.8rem;margin-bottom:.2rem}
+.mb em{display:block;font-style:normal;font-size:1.2rem;font-weight:700;color:var(--pine);margin-bottom:.6rem}
+.mb p{font-size:1.25rem;line-height:1.4}
+
+/* closing */
+.end{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;flex:1}
+.tl{background:var(--yel);color:var(--ink);font-size:3.4rem;font-weight:800;letter-spacing:-.03em;padding:1.1rem 2.4rem;margin-bottom:1.2rem;width:fit-content}
+.tl:nth-child(2){margin-left:5rem;transform:rotate(-2deg)}.tl:nth-child(3){margin-left:10rem}
+
+/* controls */
+.ctl{position:fixed;right:1.2rem;bottom:2rem;display:flex;gap:.5rem;z-index:9;opacity:.55}.ctl:hover{opacity:1}
+.ctl button{background:var(--ink);color:var(--chalk);border:.15rem solid var(--yel);padding:.5rem .9rem;font:600 1.1rem var(--f);cursor:pointer}
+.ctl button:hover,.ctl button:focus-visible{background:var(--yel);color:var(--ink)}
+.ct{position:fixed;left:1.2rem;bottom:2rem;z-index:9;background:var(--ink);color:var(--chalk);padding:.3rem .7rem;font:600 1.1rem var(--f)}
+
+@media print{
+@page{size:16in 9in;margin:0}
+html{font-size:.16in}
+html,body{width:16in;height:auto;overflow:visible;background:#dde7e0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.deck{display:block;width:auto;height:auto}
+.slide,.slide.active{display:flex!important;position:relative;break-after:page;page-break-after:always}
+.ctl,.ct{display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1 COVER -->
+<section class="slide dark cover active">
+  <div class="top"><b>RESQ-AI</b><span>Artificial Intelligence project</span></div>
+  <div class="main">
+    <h1>When every<br>second<br>matters.</h1>
+    <p class="lead">A multi-robot rescue system that plans routes, assigns missions, and responds to changing hazards inside a hospital.</p>
+    <div class="ft bl">A* and UCS pathfinding</div>
+    <div class="ft bl">CSP task allocation</div>
+    <div class="ft bl">Multi-agent coordination</div>
+  </div>
+  <div class="tape-d"></div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section class="slide">
+  <div class="top"><b>RESQ-AI</b><span>The problem</span></div>
+  <div class="two">
+    <div>
+      <h2>Hospitals are hard to evacuate.</h2>
+      <p>Patients can't always reach an exit alone, and smoke or fire can change the safest route while the evacuation is still underway.</p>
+      <div class="pt bl">Patients need assistance, not just directions.</div>
+      <div class="pt bl">Many rescue tasks happen at the same time.</div>
+      <div class="pt bl">Robots must adapt when the environment changes.</div>
+    </div>
+    <div class="pn">
+      <h3>A simplified hospital grid</h3>
+      <div class="gr">
+        <i></i><i class="w"></i><i></i><i></i><i class="p"></i><i></i><i class="x"></i>
+        <i></i><i class="w"></i><i></i><i class="w"></i><i></i><i></i><i></i>
+        <i class="r"></i><i></i><i></i><i class="w"></i><i></i><i class="p"></i><i></i>
+        <i></i><i></i><i></i><i></i><i class="f"></i><i class="f"></i><i></i>
+        <i></i><i class="w"></i><i></i><i></i><i class="r"></i><i></i><i class="x"></i>
+      </div>
+      <div class="lg">
+        <span style="--c:var(--yel)">Patient</span><span style="--c:var(--chalk)">Robot</span><span style="--c:var(--mint)">Exit</span><span style="--c:var(--red)">Fire</span><span style="--c:#06201a">Wall</span>
+      </div>
+      <p>Goal: coordinate robot teams to reach patients and guide them to safe exits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 AI IDEA -->
+<section class="slide">
+  <div class="top"><b>RESQ-AI</b><span>The AI idea</span></div>
+  <h2>Every robot gets a mission and a route.</h2>
+  <div class="cols">
+    <div>
+      <div class="band a">Pathfinding: A* and UCS</div>
+      <p>Finds a route through the hospital grid, around walls and obstacles, at the lowest movement cost.</p>
+      <div class="fm">f(n) = g(n) + h(n)</div>
+      <p class="sm">g is the cost so far and h is the estimated cost to the goal. A* uses both. UCS uses g alone and expands the cheapest path first.</p>
+    </div>
+    <div>
+      <div class="band b">Task allocation: CSP</div>
+      <p>Assigns patients to available robots while respecting task feasibility and robot constraints.</p>
+      <div class="fm">Robot → Patient → Exit</div>
+      <p class="sm">Avoids conflicting assignments and spreads the rescue work across the team.</p>
+    </div>
+  </div>
+  <div class="strip">
+    <div><h3>State</h3><p>Robot positions, patient locations, obstacles, and the hazard map.</p></div>
+    <div><h3>Actions</h3><p>Move, pick up a patient, deliver to an exit, and re-plan.</p></div>
+    <div><h3>Goal</h3><p>Rescue as many patients as possible using safe, low-cost routes.</p></div>
+  </div>
+</section>
+
+<!-- 4 PIPELINE -->
+<section class="slide">
+  <div class="top"><b>RESQ-AI</b><span>How the system works</span></div>
+  <h2>From the hospital grid to a safe exit.</h2>
+  <div class="rt">
+    <div class="lp"><span>Re-plan when conditions change</span></div>
+    <div><div class="nd">1</div><h3>Environment</h3><p>Grid, rooms, walls, patients, exits, and hazards.</p></div>
+    <div><div class="nd">2</div><h3>CSP allocator</h3><p>Selects feasible rescue tasks for available robots.</p></div>
+    <div><div class="nd">3</div><h3>Pathfinding</h3><p>A* or UCS calculates routes and movement costs.</p></div>
+    <div><div class="nd">4</div><h3>Multi-agent</h3><p>Robots move, coordinate, and carry out missions.</p></div>
+    <div><div class="nd y">5</div><h3>Replanning</h3><p>Routes and missions are updated as conditions change.</p></div>
+  </div>
+  <div class="nt">
+    <div class="bl"><div><h3>Shared environment</h3><p class="sm">All robots plan on the same map and account for the current state of the hospital.</p></div></div>
+    <div class="bl"><div><h3>Continuous feedback</h3><p class="sm">After each simulation step, robot positions are updated and the system checks whether to re-plan.</p></div></div>
+  </div>
+</section>
+
+<!-- 5 DEMO -->
+<section class="slide dark">
+  <div class="top"><b>RESQ-AI</b><span>Live demonstration</span></div>
+  <div class="demo">
+    <div>
+      <h1>Let's run the rescue.</h1>
+      <p class="lead">No screenshots. Watch robots receive missions, navigate the hospital, and respond to changing conditions.</p>
+    </div>
+    <div class="win">
+      <div class="wb"><i></i><i></i><i></i><span>RESQ-AI simulation</span></div>
+      <div class="mid"><div><div class="play"></div><h3>Live Pygame simulation</h3></div></div>
+      <div class="cases"><span><b>Case 1</b>Normal conditions</span><span><b>Case 2</b>Harder, with hazards</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 RESULTS -->
+<section class="slide">
+  <div class="top"><b>RESQ-AI</b><span>Results and limitations</span></div>
+  <h2 style="font-size:3.9rem">A* explored far fewer nodes in our tests.</h2>
+  <div class="rs">
+    <div>
+      <h3>Normal conditions</h3>
+      <div class="br"><span>UCS</span><span class="t"><i style="width:100%;--c:var(--pine)"></i></span><span>1080</span></div>
+      <div class="br"><span>A*</span><span class="t"><i style="width:22%;--c:var(--yel)"></i></span><span>237</span></div>
+      <div class="big">78%<small>fewer nodes with A*</small></div>
+      <p class="sm" style="margin-top:.6rem">UCS path cost in this test: 7.17</p>
+    </div>
+    <div>
+      <h3>Fire conditions</h3>
+      <div class="br"><span>UCS</span><span class="t"><i style="width:100%;--c:var(--pine)"></i></span><span>987</span></div>
+      <div class="br"><span>A*</span><span class="t"><i style="width:29%;--c:var(--yel)"></i></span><span>284</span></div>
+      <div class="big">71%<small>fewer nodes with A*</small></div>
+    </div>
+  </div>
+  <div class="wl">
+    <div><h3>What works</h3><p class="sm">Grid navigation, task assignment, multi-robot movement, visualization, and algorithm comparison.</p></div>
+    <div><h3>Current limits</h3><p class="sm">Tight corridors, unreachable tasks, and the time to finish all missions. Next: more testing and better recovery logic.</p></div>
+  </div>
+  <p class="note">Node counts are pathfinding benchmark results, not total multi-agent evacuation statistics. Percentages are calculated from the node counts shown.</p>
+</section>
+
+<!-- 7 TEAM -->
+<section class="slide">
+  <div class="top"><b>RESQ-AI</b><span>The team</span></div>
+  <h2 style="margin-bottom:1rem">Built together.</h2>
+  <p style="margin-bottom:2rem">Six contributors, one integrated system.</p>
+  <div class="tm">
+    <div class="mb l"><div class="ini">YW</div><h3>Youssef Waleed</h3><em>Team leader and integration</em><p>Planned the modules, defined shared interfaces, built the core simulation engine, and integrated and tested the system.</p></div>
+    <div class="mb"><div class="ini">HK</div><h3>Habiba Mohamed Keshk</h3><em>Environment</em><p>Designed the hospital grid: rooms, corridors, walls, patient locations, exits, and hazard areas.</p></div>
+    <div class="mb"><div class="ini">OE</div><h3>Omar Elabd</h3><em>Pathfinding</em><p>Implemented A* and UCS, handled path costs and obstacles, and compared both algorithms.</p></div>
+    <div class="mb"><div class="ini">OH</div><h3>Omar Hanafy</h3><em>CSP</em><p>Implemented CSP-based task allocation and the constraints used to assign rescue tasks to robots.</p></div>
+    <div class="mb"><div class="ini">RE</div><h3>Rawdah Elouziry</h3><em>Multi-agent system</em><p>Developed robot behavior, movement, coordination, and dynamic replanning.</p></div>
+    <div class="mb"><div class="ini">SB</div><h3>Salma Khaled Badry</h3><em>Visualization and evaluation</em><p>Built the Pygame interface and evaluation dashboard, visualized missions and results, and prepared this presentation.</p></div>
+  </div>
+</section>
+
+<!-- 8 THANK YOU -->
+<section class="slide dark">
+  <div class="top"><b>RESQ-AI</b><span>Hospital evacuation simulation</span></div>
+  <div class="end">
+    <div>
+      <h1>Thank<br>you.</h1>
+      <p class="lead">Questions and discussion are welcome.</p>
+    </div>
+    <div>
+      <div class="tl">Safer routes.</div>
+      <div class="tl">Smarter coordination.</div>
+      <div class="tl">Faster rescue.</div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="ct" id="counter">01 / 08</div>
+<div class="ctl">
+  <button id="prev">← Prev</button>
+  <button id="next">Next →</button>
+  <button onclick="window.print()">Print / PDF</button>
+</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let current=0;
+function show(i){
+  current=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,n)=>s.classList.toggle('active',n===current));
+  document.getElementById('counter').textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+}
+document.getElementById('prev').addEventListener('click',()=>show(current-1));
+document.getElementById('next').addEventListener('click',()=>show(current+1));
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(current+1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}
+  if(e.key==='Home')show(0);
+  if(e.key==='End')show(slides.length-1);
+});
+</script>
+</body>
+</html>
