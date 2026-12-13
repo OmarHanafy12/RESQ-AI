@@ -1,6 +1,7 @@
 """Myopic greedy nearest-person baseline for benchmarking against CSP allocation."""
 from collections.abc import Iterable, Sequence
 
+# Lets this file run directly by adding the project root to import paths.
 if __package__ in (None, ""):
     import sys
     from pathlib import Path
@@ -11,6 +12,7 @@ from csp.allocator import _prepare
 from csp.models import AllocationResult, Coord, RobotId, RobotSpec, TaskAssignment
 
 
+# Greedy baseline: each robot in order grabs its closest unclaimed person (ignores priority & global planning).
 def greedy_allocate_tasks(
     env,
     robots: Sequence[RobotSpec] | None = None,
@@ -26,6 +28,7 @@ def greedy_allocate_tasks(
     for r in ctx.robots:
         options = [p for p in ctx.feasible_by_robot[r.robot_id] if p not in claimed]
         if options:
+            # Pick shortest robot->person distance first; break ties by full mission cost, then coords.
             best = min(
                 options,
                 key=lambda p: (ctx.to_person_costs[(r.robot_id, p)], ctx.mission_costs[(r.robot_id, p)], p),

@@ -6,6 +6,7 @@ Coord = tuple[int, int]
 RobotId = str | int
 
 
+# frozen=True makes instances read-only (immutable) after creation.
 @dataclass(frozen=True)
 class RobotSpec:
     """Rescue robot state and battery limit for one allocation wave."""
@@ -15,7 +16,9 @@ class RobotSpec:
     battery: float = math.inf
     available: bool = True
 
+    # Runs automatically right after creating a RobotSpec to validate pos and battery.
     def __post_init__(self) -> None:
+        # Check `not isinstance(..., bool)` because in Python, True/False are treated as ints (1/0).
         if (
             not isinstance(self.pos, tuple)
             or len(self.pos) != 2
@@ -51,27 +54,34 @@ class AllocationResult:
     unreachable_people: list[Coord]
     num_solutions: int | None = None
 
+    # Returns only the active missions (skips idle robots whose assignment is None).
     @property
     def tasks(self) -> list[TaskAssignment]:
         return [t for t in self.assignments.values() if t is not None]
 
+    # Sum of mission costs across all assigned robots in this wave.
     @property
     def total_cost(self) -> float:
         return sum(t.total_cost for t in self.tasks)
 
+    # Time to finish the wave = cost of the slowest robot (0.0 if no tasks).
     @property
     def makespan(self) -> float:
         return max((t.total_cost for t in self.tasks), default=0.0)
 
+    # Total priority score of all people rescued in this wave.
     @property
     def total_priority(self) -> int:
         return sum(t.priority for t in self.tasks)
 
+    # Gets the mission for one specific robot (or None if idle/not found).
     def for_robot(self, robot_id: RobotId) -> TaskAssignment | None:
         return self.assignments.get(robot_id)
 
+    # Simple {robot_id: person_coord} mapping for robots that got a task.
     def robot_to_person(self) -> dict[RobotId, Coord]:
         return {r_id: t.person for r_id, t in self.assignments.items() if t is not None}
 
+    # Set of all person coordinates assigned in this wave.
     def assigned_people(self) -> set[Coord]:
         return {t.person for t in self.tasks}

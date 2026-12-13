@@ -4,9 +4,11 @@ from statistics import mean
 import sys
 import matplotlib
 
+# Use a headless backend so matplotlib can save PNG files without needing a display window.
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+# Lets this script run directly by adding the project root to import paths.
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -18,6 +20,7 @@ N_SCENARIOS = 30
 FLEET_BATTERIES = (34, 18, 14)
 
 
+# Runs and prints Wave-1 and full multi-wave CSP schedules on the sample hospital map.
 def print_demo_hospital() -> None:
     """Print Wave-1 and full multi-wave CSP schedules on the sample hospital."""
     env = build_demo_environment()
@@ -53,6 +56,7 @@ def print_demo_hospital() -> None:
     print(f"Stranded people: {stranded}")
 
 
+# Benchmarks Greedy vs CSP on 30 seeded low-battery maps and saves a comparison bar chart.
 def run_benchmark() -> None:
     """Compare myopic Greedy vs CSP across seeded scarce-battery scenarios."""
     greedy_assigned, greedy_priority, greedy_makespan = [], [], []
